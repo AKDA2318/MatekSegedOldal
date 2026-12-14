@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matek Gyakorl&#243; &#8211; ny&#237;lt, ingyenes matematika tanul&#243;platform szakk&#233;pz&#337;s di&#225;koknak</title>
+<meta name="description" content="Ny&#237;lt forr&#225;sk&#243;d&#250;, mindig ingyenes, b&#246;ng&#233;sz&#337;s matematika tananyag &#233;s gyakorl&#243; szakk&#233;pz&#337;s di&#225;koknak: anim&#225;lt magyar&#225;zatok &#233;s automatikusan ki&#233;rt&#233;kelt feladatok.">
+<style>
+:root{
+  --bg:#f7f8fb; --card:#ffffff; --ink:#1b2430; --muted:#5b6778; --line:#e3e7ee;
+  --brand:#2457c5; --brand-ink:#ffffff; --accent:#e08a00; --ok:#1f8a4c; --bad:#c0392b;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f141b; --card:#171e28; --ink:#e8edf4; --muted:#9aa7b8; --line:#273141;
+         --brand:#6a9bff; --brand-ink:#0b1220; --accent:#ffb23d; --ok:#4cc98a; --bad:#ff7b6b; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.2px}
+.logo span{color:var(--brand)}
+nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:64px;padding-bottom:40px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 16px}
+.hero p.lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:680px;margin:0 0 26px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px}
+.badge b{color:var(--ok)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;margin:0 0 8px}
+section p.sub{color:var(--muted);margin:0 0 24px;max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+.demo{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.bars{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bar{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--brand);opacity:.35;width:0;border-radius:7px;transition:width .9s ease}
+.bar em{position:absolute;left:12px;top:5px;font-style:normal;font-weight:700;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.small{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.small:hover{border-color:var(--brand)}
+input.ans{font:inherit;width:110px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fb{min-height:1.5em;margin-top:10px;font-weight:600}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+ul.clean{padding-left:20px;margin:0}
+ul.clean li{margin:6px 0}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">Matek <span>Gyakorl&oacute;</span></div>
+    <nav>
+      <a href="#mi-ez">Mi ez?</a>
+      <a href="#kiprobal">Pr&oacute;b&aacute;ld ki</a>
+      <a href="#terv">Fejleszt&eacute;si terv</a>
+      <a href="#nyilt">Ny&iacute;lt &eacute;s ingyenes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Matematika, amit &eacute;rtesz&uuml;nk &eacute;s gyakorolhatunk &ndash; minden szakk&eacute;pz&#337;s di&aacute;knak, ingyen.</h1>
+  <p class="lead">A Matek Gyakorl&oacute; egy ny&iacute;lt, b&ouml;ng&eacute;sz&#337;ben fut&oacute; tanul&oacute;platform: anim&aacute;lt magyar&aacute;zatok, &eacute;s azonnal ki&eacute;rt&eacute;kelt gyakorl&oacute;feladatok, regisztr&aacute;ci&oacute; &eacute;s fizet&eacute;s n&eacute;lk&uuml;l.</p>
+  <div class="badges">
+    <span class="badge"><b>&#10003;</b> mindig ingyenes</span>
+    <span class="badge"><b>&#10003;</b> ny&iacute;lt forr&aacute;sk&oacute;d (MIT)</span>
+    <span class="badge"><b>&#10003;</b> telep&iacute;t&eacute;s n&eacute;lk&uuml;l, b&aacute;rmely eszk&ouml;z&ouml;n</span>
+  </div>
+  <a class="btn" href="#kiprobal">Pr&oacute;b&aacute;ld ki most</a>
+  <a class="btn ghost" href="#terv">Mit fejleszt&uuml;nk tov&aacute;bb?</a>
+</div>
+
+<section id="mi-ez"><div class="wrap">
+  <h2>Mi ez, &eacute;s kinek k&eacute;sz&uuml;l?</h2>
+  <p class="sub">Szakk&eacute;pz&#337;s di&aacute;kok sok&aacute;ig azt hallj&aacute;k, hogy &bdquo;a matek nem nekik val&oacute;&rdquo;. Pedig a hegeszt&#337;nek, &aacute;csnak, k&#337;m&#369;vesnek &eacute;s a sz&eacute;ps&eacute;gipar dolgoz&oacute;j&aacute;nak is minden nap sz&uuml;ks&eacute;ge van sz&aacute;zal&eacute;ksz&aacute;m&iacute;t&aacute;sra, ar&aacute;nyokra, ter&uuml;let- &eacute;s t&eacute;rfogatsz&aacute;m&iacute;t&aacute;sra, m&eacute;rt&eacute;kegys&eacute;g-&aacute;tv&aacute;lt&aacute;sra. A Matek Gyakorl&oacute; ezt a tud&aacute;st teszi &eacute;rthet&#337;v&eacute; &eacute;s gyakorolhat&oacute;v&aacute;.</p>
+  <div class="grid">
+    <div class="card"><h3>Anim&aacute;lt magyar&aacute;zatok</h3><p>L&eacute;p&eacute;sr&#337;l l&eacute;p&eacute;sre l&aacute;that&oacute;, mi t&ouml;rt&eacute;nik a sz&aacute;mokkal &ndash; nem csak k&eacute;szen kapott k&eacute;plet.</p></div>
+    <div class="card"><h3>Azonnali visszajelz&eacute;s</h3><p>A feladatokat a rendszer automatikusan ki&eacute;rt&eacute;keli, hib&aacute;n&aacute;l r&ouml;vid magyar&aacute;zattal.</p></div>
+    <div class="card"><h3>Szakmai p&eacute;ld&aacute;k</h3><p>Feladatok a di&aacute;kok k&ouml;zeg&eacute;b&#337;l: anyagsz&uuml;ks&eacute;glet, lejt&#337;, kever&eacute;si ar&aacute;ny, kedvezm&eacute;ny- &eacute;s &aacute;rsz&aacute;m&iacute;t&aacute;s.</p></div>
+    <div class="card"><h3>Tan&aacute;rnak is j&oacute;</h3><p>&Oacute;r&aacute;n kivet&#237;thet&#337;, otthoni gyakorl&aacute;snak kiadhat&oacute;; b&aacute;rmely iskola szabadon haszn&aacute;lhatja.</p></div>
+  </div>
+</div></section>
+
+<section id="kiprobal"><div class="wrap">
+  <h2>Pr&oacute;b&aacute;ld ki: mini-dem&oacute;</h2>
+  <p class="sub">K&eacute;t kis p&eacute;lda arra, milyen lesz a platform. Ez egy r&ouml;vid szeml&eacute;ltet&#337; dem&oacute;, a teljes tananyag &eacute;s a feladatb&aacute;zis a fejleszt&eacute;s sor&aacute;n b&#337;v&#252;l.</p>
+  <div class="demo">
+    <div class="card">
+      <h3>1. Anim&aacute;lt magyar&aacute;zat: t&ouml;rtek &eacute;s sz&aacute;zal&eacute;k</h3>
+      <p>Kattints a gombokra: l&aacute;sd, hogyan felel meg egym&aacute;snak a t&ouml;rt, a tizedes t&ouml;rt &eacute;s a sz&aacute;zal&eacute;k.</p>
+      <div class="bars" aria-live="polite">
+        <div class="bar"><i id="b1"></i><em id="t1">&frac12;</em></div>
+        <div class="bar"><i id="b2"></i><em id="t2">0,5</em></div>
+        <div class="bar"><i id="b3"></i><em id="t3">50%</em></div>
+      </div>
+      <div class="row">
+        <button class="small" data-v="0.25" data-f="&frac14;">1/4</button>
+        <button class="small" data-v="0.5" data-f="&frac12;">1/2</button>
+        <button class="small" data-v="0.75" data-f="&frac34;">3/4</button>
+        <button class="small" data-v="1" data-f="1">1</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>2. Automatikusan ki&eacute;rt&eacute;kelt feladat</h3>
+      <p id="q">&nbsp;</p>
+      <div class="row">
+        <input class="ans" id="ans" inputmode="decimal" aria-label="V&aacute;lasz" placeholder="v&aacute;lasz">
+        <button class="small" id="check">Ellen&#337;rz&eacute;s</button>
+        <button class="small" id="next">&Uacute;j feladat</button>
+      </div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="terv"><div class="wrap">
+  <h2>Fejleszt&eacute;si terv</h2>
+  <p class="sub">A platform m&aacute;r m&#369;k&ouml;d&#337; mintav&aacute;ltozattal rendelkezik. 2027-ben a tananyagot, az anim&aacute;ci&oacute;kat &eacute;s a feladatb&aacute;zist b&#337;v&iacute;tj&uuml;k, a megold&aacute;sokat pedig szakmai lektor&aacute;l&aacute;ssal &eacute;s iskolai kipr&oacute;b&aacute;l&aacute;ssal ellen&#337;rizz&uuml;k.</p>
+  <div class="steps">
+    <div><b>Tananyag-szerkezet &eacute;s feladatt&iacute;pusok</b>A t&eacute;mak&ouml;r&ouml;k, a nehezs&eacute;gi szintek &eacute;s az automatikusan jav&iacute;that&oacute; feladatt&iacute;pusok r&ouml;gz&iacute;t&eacute;se.</div>
+    <div><b>Anim&aacute;lt magyar&aacute;zatok</b>A f&#337; t&eacute;mak&ouml;r&ouml;k l&eacute;p&eacute;sr&#337;l l&eacute;p&eacute;sre anim&aacute;lt bemutat&aacute;sa.</div>
+    <div><b>Gyakorl&oacute;feladatok &eacute;s &eacute;rt&eacute;kel&#337; motor</b>Feladatgener&aacute;l&oacute;k, azonnali visszajelz&eacute;s, r&ouml;vid hibamagyar&aacute;zatok.</div>
+    <div><b>Szakmai lektor&aacute;l&aacute;s</b>K&uuml;ls&#337; szakember ellen&#337;rzi mintav&eacute;telesen a tananyag szakmai &eacute;s m&oacute;dszertani helyess&eacute;g&eacute;t.</div>
+    <div><b>Kipr&oacute;b&aacute;l&aacute;s oszt&aacute;lyokban</b>Val&oacute;di &oacute;r&aacute;kon, di&aacute;kvisszajelz&eacute;sek alapj&aacute;n finom&iacute;t&aacute;s.</div>
+    <div><b>Ny&iacute;lt kiad&aacute;s &eacute;s dokument&aacute;ci&oacute;</b>Teljes forr&aacute;sk&oacute;d, tan&aacute;ri &uacute;tmutat&oacute;, szabad felhaszn&aacute;l&aacute;s b&aacute;rmely iskol&aacute;ban.</div>
+  </div>
+  <p style="color:var(--muted);margin-top:16px">A fejleszt&eacute;s tervezett id&#337;szaka: 2027. janu&aacute;r &ndash; augusztus.</p>
+</div></section>
+
+<section id="nyilt"><div class="wrap">
+  <h2>Ny&iacute;lt &eacute;s ingyenes &ndash; &eacute;s az is marad</h2>
+  <div class="grid">
+    <div class="card"><h3>Soha nem lesz fizet&#337;s</h3><p>Nincs el&#337;fizet&eacute;s, nincs rejtett &aacute;r, nincs hirdet&eacute;s. A r&#225;szorul&#243; di&aacute;kok se maradjanak ki.</p></div>
+    <div class="card"><h3>Ny&iacute;lt forr&aacute;sk&oacute;d</h3><p>MIT licenc: b&aacute;rki megn&eacute;zheti, jav&iacute;thatja, &eacute;s a saj&aacute;t iskol&aacute;j&aacute;ban futtathatja.</p></div>
+    <div class="card"><h3>Adatv&eacute;delem</h3><p>Nincs regisztr&aacute;ci&oacute; &eacute;s nincs sz&uuml;ks&eacute;g a di&aacute;kok szem&eacute;lyes adataira a gyakorl&aacute;shoz.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Hogyan seg&iacute;thetsz?</h2>
+  <ul class="clean">
+    <li>Tan&aacute;rk&eacute;nt &iacute;rd meg, melyik t&eacute;mak&ouml;rre lenne a legnagyobb sz&uuml;ks&eacute;g.</li>
+    <li>Hib&aacute;t tal&aacute;lt&aacute;l? Jelezd a GitHub oldalon a <i>Issues</i> r&eacute;szn&eacute;l.</li>
+    <li>Fejleszt&#337;k&eacute;nt vagy szaktan&aacute;rk&eacute;nt csatlakozhatsz a ny&iacute;lt munk&aacute;hoz.</li>
+  </ul>
+  <p><a href="https://github.com/AKDA2318/MatekSegedOldal">GitHub: AKDA2318/MatekSegedOldal</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Matek Gyakorl&oacute; &ndash; ny&iacute;lt projekt. K&eacute;sz&iacute;ti: Sz&eacute;les &Aacute;kos D&aacute;niel, informatika- &eacute;s matematikatan&aacute;r. Ez az oldal a projekt t&aacute;j&eacute;koztat&oacute; bemutat&oacute;ja.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bars=[document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3')];
+  var txt=[document.getElementById('t1'),document.getElementById('t2'),document.getElementById('t3')];
+  function setv(v,f){
+    bars.forEach(function(b){b.style.width=(v*100)+'%';});
+    txt[0].innerHTML=f;
+    txt[1].textContent=String(v).replace('.',',');
+    txt[2].textContent=Math.round(v*100)+'%';
+  }
+  var btns=document.querySelectorAll('button.small[data-v]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){setv(parseFloat(this.getAttribute('data-v')),this.getAttribute('data-f'));});
+  }
+  setTimeout(function(){setv(0.5,'&frac12;');},300);
+
+  var cur=null;
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function newQ(){
+    var kind=rnd(1,3), q,ans;
+    if(kind===1){var p=[10,20,25,50,15][rnd(0,4)], n=rnd(2,40)*10; ans=n*p/100; q='Egy '+n+' ezer forintos munkad\u00edjra '+p+'% kedvezm\u00e9nyt adnak. H\u00e1ny ezer forint a kedvezm\u00e9ny?';}
+    else if(kind===2){var a=rnd(2,9)*10, b=rnd(2,9)*10; ans=a*b; q='Egy '+a+' cm x '+b+' cm-es lap ter\u00fclete h\u00e1ny cm2?';}
+    else {var k=rnd(2,8), m=rnd(3,9); ans=k*m; q='Egy kever\u00e9khez 1 r\u00e9sz cementre '+k+' r\u00e9sz homok kell. H\u00e1ny kg homok kell '+m+' kg cementhez?';}
+    cur=ans; document.getElementById('q').textContent=q;
+    document.getElementById('ans').value=''; var fb=document.getElementById('fb'); fb.textContent=''; fb.className='fb';
+  }
+  document.getElementById('next').addEventListener('click',newQ);
+  document.getElementById('check').addEventListener('click',function(){
+    var v=parseFloat(String(document.getElementById('ans').value).replace(',','.')), fb=document.getElementById('fb');
+    if(isNaN(v)){fb.textContent='\u00cdrj be egy sz\u00e1mot!'; fb.className='fb bad'; return;}
+    if(Math.abs(v-cur)<0.0001){fb.textContent='Helyes! \u2713'; fb.className='fb ok';}
+    else{fb.textContent='M\u00e9g nem j\u00f3. Pr\u00f3b\u00e1ld \u00fajra, vagy k\u00e9rj \u00faj feladatot.'; fb.className='fb bad';}
+  });
+  newQ();
+})();
+</script>
+</body>
+</html>
